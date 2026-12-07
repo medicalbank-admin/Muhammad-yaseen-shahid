@@ -25,7 +25,7 @@ declare
   total_amount numeric(12,2) := 0;
   new_order public.orders%rowtype;
 begin
-  if p_payment_method not in ('cash_on_delivery','bank_transfer') then
+  if p_payment_method is null or p_payment_method not in ('cash_on_delivery','bank_transfer') then
     raise exception 'Invalid payment method.';
   end if;
   if jsonb_typeof(p_items) <> 'array'
