@@ -33,7 +33,7 @@ Add them to Production and Preview, save, then redeploy. Never put the service-r
 4. Edit that saved record to attach a private manuscript or eBook file. The private-file field appears only after the record has an ID.
 5. Upload a book cover or public editorial image through its separate image field.
 
-The public **author-media** bucket is for images only. Never upload paid eBooks or unpublished manuscripts there. The private upload endpoint stores only object paths in the database; it does not create public URLs.
+The public **author-media** bucket is for images only. Never upload paid eBooks or unpublished manuscripts there. The private upload endpoint creates a time-limited signed upload URL and sends the file directly from the browser to Supabase (up to 50 MB), avoiding the Vercel request-size limit. It stores only object paths in the database; it does not create public URLs. Public image uploads are limited to 4 MB.
 
 ## 4. Digital order and download flow
 
