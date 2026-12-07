@@ -25,8 +25,8 @@ export async function POST(request: Request) {
     if (!extension) {
       return NextResponse.json({ error: "Use a JPG, PNG, WebP or AVIF image." }, { status: 415 });
     }
-    if (file.size > 8 * 1024 * 1024) {
-      return NextResponse.json({ error: "Image must be 8 MB or smaller." }, { status: 413 });
+    if (file.size > 4 * 1024 * 1024) {
+      return NextResponse.json({ error: "Image must be 4 MB or smaller." }, { status: 413 });
     }
 
     const projectUrl = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/i, "");
