@@ -30,6 +30,13 @@ grant select, insert, update, delete
   to service_role;
 grant usage, select on all sequences in schema public to service_role;
 
+-- Public catalogue readers may see book metadata, never the private object path.
+revoke select on public.books from anon, authenticated;
+grant select (
+  id, title, slug, description, cover_url, format, price, currency,
+  inventory, featured, published, created_at, updated_at
+) on public.books to anon, authenticated;
+
 -- Keep private buckets private. Uploads and signed URLs are created only by
 -- authenticated server routes after the author session / order is verified.
 select id, name, public, file_size_limit
