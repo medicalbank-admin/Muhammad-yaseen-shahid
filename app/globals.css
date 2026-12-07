@@ -324,3 +324,14 @@
 .home-store-empty p{max-width:620px;font-size:11px;line-height:1.9;color:#706b60}
 .home-store-empty a{display:inline-flex;align-items:center;gap:9px;margin-top:12px;font-size:8px;font-weight:800;letter-spacing:1.1px;border-bottom:1px solid #a58b5b;padding-bottom:8px}
 @media(max-width:760px){.home-storefront{padding:65px 20px}.home-store-head{display:block}.home-store-actions{margin-top:23px}.home-store-grid{grid-template-columns:1fr}.home-store-cover{height:380px}.home-store-empty{grid-template-columns:1fr;padding:20px}.home-store-empty-mark{height:105px}}
+
+
+/* Official author identity mark */
+.ed-brand-logo{display:block;width:42px;height:49px;object-fit:contain;flex:0 0 auto;background:#fff}
+.ed-brand{gap:13px}
+.home-cover-placeholder>img{width:66px;height:76px;object-fit:contain;background:#fff}
+.home-store-empty-mark{background:#fff;padding:8px}
+.home-store-empty-mark img{width:100%;height:100%;object-fit:contain}
+.ed-footer-brand{display:inline-flex;align-items:center;justify-content:center;width:46px;height:52px;background:#fff;overflow:hidden}
+.ed-footer-brand img{width:100%;height:100%;object-fit:contain}
+@media(max-width:640px){.ed-brand-logo{width:36px;height:42px}.ed-brand{gap:10px}}
