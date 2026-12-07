@@ -13,6 +13,6 @@ Do not add either value to source code, commit them to GitHub, or prefix them wi
 
 Until both values are configured, login deliberately returns a configuration error and grants no access.
 
-## Current scope
+## Dashboard areas
 
-This phase establishes authentication and a protected dashboard shell. The content workspaces are placeholders, not yet connected to persistent storage. The next phase must connect a database for published content and private object storage for manuscripts and paid digital editions. Never use public PDF URLs for purchased books.
+After the Supabase setup in `SUPABASE-SETUP.md`, the dashboard can manage literary works, books, journal entries, contact messages and customer orders. The media library and private digital-book delivery are not enabled yet. Never publish paid manuscript or eBook files through public URLs.
