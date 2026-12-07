@@ -1,4 +1,5 @@
 import { ArrowUpRight, ArrowRight, Mail } from "lucide-react";
+import Link from "next/link";
 import SiteNavigation from "./components/site-navigation";
 
 export default function Home() {
@@ -52,6 +53,6 @@ export default function Home() {
       <div className="ed-journal-right"><p>Observations, questions, essays and notes from the margins of everyday life. A journal for ideas that deserve more than a passing thought.</p><a href="/journal" className="ed-text-link">READ THE JOURNAL <ArrowUpRight size={14}/></a></div>
     </section>
 
-    <footer className="ed-footer" id="contact"><div className="ed-footer-top"><div><div className="ed-section-tag"><span>07</span> CORRESPONDENCE</div><h2>Let's begin<br/><em>a conversation.</em></h2></div><div className="ed-footer-contact"><p>For publishing, literary collaborations, speaking and thoughtful correspondence.</p><a href="mailto:hello@muhammadyaseenshahid.com" className="ed-light-button">WRITE TO ME <Mail size={15}/></a></div></div><div className="ed-footer-bottom"><a href="/" className="ed-footer-brand">YS<span>.</span></a><span>© {new Date().getFullYear()} MUHAMMAD YASEEN SHAHID</span><span>WORDS THAT REMAIN.</span><a href="#">BACK TO TOP ↑</a></div></footer>
+    <footer className="ed-footer" id="contact"><div className="ed-footer-top"><div><div className="ed-section-tag"><span>07</span> CORRESPONDENCE</div><h2>Let's begin<br/><em>a conversation.</em></h2></div><div className="ed-footer-contact"><p>For publishing, literary collaborations, speaking and thoughtful correspondence.</p><Link href="/contact" className="ed-light-button">WRITE TO ME <Mail size={15}/></Link></div></div><div className="ed-footer-bottom"><a href="/" className="ed-footer-brand">YS<span>.</span></a><span>© {new Date().getFullYear()} MUHAMMAD YASEEN SHAHID</span><span>WORDS THAT REMAIN.</span><a href="#">BACK TO TOP ↑</a></div></footer>
   </main>;
 }
