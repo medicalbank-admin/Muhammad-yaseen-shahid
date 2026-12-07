@@ -1,0 +1,27 @@
+import { cookies } from "next/headers";
+import { SignJWT, jwtVerify } from "jose";
+
+const COOKIE = "author_admin_session";
+function secret() {
+  const value = process.env.ADMIN_SESSION_SECRET;
+  if (!value || value.length < 32) throw new Error("ADMIN_SESSION_SECRET must contain at least 32 characters.");
+  return new TextEncoder().encode(value);
+}
+export async function createAdminSession() {
+  const token = await new SignJWT({ role: "author-admin" })
+    .setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime("7d")
+    .sign(secret());
+  const jar = await cookies();
+  jar.set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: 60 * 60 * 24 * 7 });
+}
+export async function isAdminSessionValid() {
+  try {
+    const token = (await cookies()).get(COOKIE)?.value;
+    if (!token) return false;
+    const { payload } = await jwtVerify(token, secret());
+    return payload.role === "author-admin";
+  } catch { return false; }
+}
+export async function destroyAdminSession() {
+  (await cookies()).delete(COOKIE);
+}
