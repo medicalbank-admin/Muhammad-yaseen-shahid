@@ -26,7 +26,7 @@ export default function Home() {
 
     <section className="ed-manifesto" id="story">
       <div className="ed-section-tag"><span>02</span> A NOTE ON THE WORK</div>
-      <div className="ed-manifesto-content"><h2>Some things are too important to be <em>left unsaid.</em></h2><div><p>I am Muhammad Yaseen Shahid. This is a space for my poetry, prose, reflections and ongoing inquiries — a place where language meets lived experience, and where a thought is given the time it deserves.</p><a href="/journal" className="ed-text-link">A LITTLE MORE ABOUT THE AUTHOR <ArrowUpRight size={14}/></a></div></div>
+      <div className="ed-manifesto-content"><h2>Some things are too important to be <em>left unsaid.</em></h2><div><p>I am Muhammad Yaseen Shahid. This is a space for my poetry, prose, reflections and ongoing inquiries — a place where language meets lived experience, and where a thought is given the time it deserves.</p><a href="/about" className="ed-text-link">A LITTLE MORE ABOUT THE AUTHOR <ArrowUpRight size={14}/></a></div></div>
     </section>
 
     <section className="ed-writing">
