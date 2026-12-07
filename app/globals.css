@@ -349,3 +349,19 @@
   .home-store-empty-mark{width:104px;height:104px;margin:0 auto}
   .home-store-empty-mark>img{width:104px!important;height:104px!important;max-width:104px!important;max-height:104px!important}
 }
+
+
+/* Official logo usage in every author and admin identity area */
+.author-profile-mark{overflow:hidden;padding:28px;background:#e8e3d8}
+.author-profile-mark>img{display:block;width:min(100%,230px);height:100%;max-height:230px;object-fit:contain}
+.live-cover-placeholder>img{display:block;width:82px;height:95px;object-fit:contain;background:transparent}
+.library-entry-visual>img{width:100%;height:100%;object-fit:contain;padding:18px}
+.admin-sidebrand>b{display:none}
+.admin-sidebrand>img{width:42px;height:48px;object-fit:contain;background:transparent;flex:0 0 auto}
+.admin-seal{overflow:hidden}
+.admin-seal>img{width:46px;height:50px;object-fit:contain}
+.admin-monogram{border:0;border-radius:0;width:76px;height:76px}
+.admin-monogram>img{width:100%;height:100%;object-fit:contain}
+.studio-brand>b{display:none}
+.studio-brand>img{width:40px;height:46px;object-fit:contain;background:transparent;flex:0 0 auto}
+@media(max-width:640px){.author-profile-mark{height:210px}.author-profile-mark>img{max-height:155px}.live-cover-placeholder>img{width:70px;height:80px}}
