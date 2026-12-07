@@ -1,2 +1,30 @@
-"use client";import{useState}from"react";import Link from"next/link";import SiteNavigation from"../../components/site-navigation";
-export default function TrackPage(){const[n,setN]=useState("");const[e,setE]=useState("");const[o,setO]=useState<Record<string,unknown>|null>(null);const[error,setError]=useState("");const[busy,setBusy]=useState(false);async function submit(ev:React.FormEvent){ev.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/orders/track?number="+encodeURIComponent(n)+"&email="+encodeURIComponent(e));const d=await r.json();if(!r.ok)throw new Error(d.error);setO(d.order);}catch(x){setError(x instanceof Error?x.message:"Unable to track order");}finally{setBusy(false);}}return <><div className="ed-topline"><span>THE PERSONAL WEBSITE OF</span><span>POETRY · IDEAS · THE WRITTEN WORD</span><span>PAKISTAN / WORLDWIDE</span></div><SiteNavigation/><main className="subpage"><section className="subhero"><div className="eyebrow">CUSTOMER CARE · ORDER TRACKING</div><h1>Follow your<br/><em>order.</em></h1><p>Enter the order reference and email used at checkout.</p></section><form className="track-form" onSubmit={submit}><label>Order reference<input required value={n} onChange={x=>setN(x.target.value)}/></label><label>Email address<input required type="email" value={e} onChange={x=>setE(x.target.value)}/></label><button className="ed-dark-button" disabled={busy}>{busy?"CHECKING…":"TRACK ORDER ↗"}</button>{error&&<p className="contact-error">{error}</p>}</form>{o&&<section className="tracked-order"><span className="eyebrow">ORDER {String(o.order_number)}</span><h2>{String(o.status).toUpperCase()}</h2><p>Customer: {String(o.customer_name)}</p><p>Payment: {String(o.payment_status).toUpperCase()}</p><strong>PKR {Number(o.total).toLocaleString("en-PK")}</strong></section>}<footer className="subfooter">© {new Date().getFullYear()} MUHAMMAD YASEEN SHAHID <Link href="/">RETURN TO THE HOME PAGE ↗</Link></footer></main></>}
+"use client";
+import {useState} from "react";
+import Link from "next/link";
+import SiteNavigation from "../../components/site-navigation";
+
+type OrderItem={book_id:string|null;book_title:string};
+type Order={order_number:string;status:string;payment_status:string;total:number;customer_name:string;order_items:OrderItem[]};
+export default function TrackPage(){
+  const[number,setNumber]=useState("");
+  const[email,setEmail]=useState("");
+  const[order,setOrder]=useState<Order|null>(null);
+  const[error,setError]=useState("");
+  const[busy,setBusy]=useState(false);
+  async function submit(event:React.FormEvent){
+    event.preventDefault();setBusy(true);setError("");setOrder(null);
+    try{
+      const response=await fetch("/api/orders/track?number="+encodeURIComponent(number)+"&email="+encodeURIComponent(email));
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||"Unable to track order");
+      setOrder(data.order);
+    }catch(error){setError(error instanceof Error?error.message:"Unable to track order");}
+    finally{setBusy(false);}
+  }
+  return <><div className="ed-topline"><span>THE PERSONAL WEBSITE OF</span><span>POETRY · IDEAS · THE WRITTEN WORD</span><span>PAKISTAN / WORLDWIDE</span></div><SiteNavigation/><main className="subpage">
+    <section className="subhero"><div className="eyebrow">CUSTOMER CARE · ORDER TRACKING</div><h1>Follow your<br/><em>order.</em></h1><p>Enter the order reference and email used at checkout.</p></section>
+    <form className="track-form" onSubmit={submit}><label>Order reference<input required value={number} onChange={event=>setNumber(event.target.value.toUpperCase())}/></label><label>Email address<input required type="email" value={email} onChange={event=>setEmail(event.target.value)}/></label><button className="ed-dark-button" disabled={busy}>{busy?"CHECKING…":"TRACK ORDER ↗"}</button>{error&&<p className="contact-error">{error}</p>}</form>
+    {order&&<section className="tracked-order"><span className="eyebrow">ORDER {order.order_number}</span><h2>{order.status.toUpperCase()}</h2><p>Customer: {order.customer_name}</p><p>Payment: {order.payment_status.toUpperCase()}</p><strong>PKR {Number(order.total).toLocaleString("en-PK")}</strong><div className="tracked-order-items"><h3>Items in this order</h3>{(order.order_items||[]).map((item,index)=><div key={index}><span>{item.book_title}</span>{item.book_id&&order.payment_status==="verified"?<a href={"/api/ebooks/download?number="+encodeURIComponent(order.order_number)+"&email="+encodeURIComponent(email)+"&book="+encodeURIComponent(item.book_id)}>DOWNLOAD SECURELY ↗</a>:<small>{order.payment_status==="verified"?"Digital file not attached to this item.":"Download access unlocks after payment verification."}</small>}</div>)}</div></section>}
+    <footer className="subfooter">© {new Date().getFullYear()} MUHAMMAD YASEEN SHAHID <Link href="/">RETURN TO THE HOME PAGE ↗</Link></footer>
+  </main></>;
+}
