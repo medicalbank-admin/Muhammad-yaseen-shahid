@@ -1,14 +1,10 @@
-import { ArrowUpRight, ArrowRight, Menu, Instagram, Mail } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Mail } from "lucide-react";
+import SiteNavigation from "./components/site-navigation";
 
 export default function Home() {
   return <main className="editorial-home">
     <div className="ed-topline"><span>THE PERSONAL WEBSITE OF</span><span>POETRY · IDEAS · THE WRITTEN WORD</span><span>PAKISTAN&nbsp; / &nbsp;WORLDWIDE</span></div>
-    <header className="ed-nav">
-      <a href="/" className="ed-brand"><span className="ed-monogram">YS</span><span>MUHAMMAD YASEEN SHAHID<small>AUTHOR · POET · RESEARCHER</small></span></a>
-      <nav><a href="#story">THE AUTHOR</a><a href="/library">WRITING</a><a href="/books">BOOKS</a><a href="/journal">JOURNAL</a></nav>
-      <a className="ed-contact-link" href="#contact">LET'S CONNECT <ArrowUpRight size={14}/></a>
-      <a className="ed-mobile-menu" href="#explore" aria-label="Explore"><Menu/></a>
-    </header>
+    <SiteNavigation />
 
     <section className="ed-hero" id="explore">
       <div className="ed-hero-copy">
