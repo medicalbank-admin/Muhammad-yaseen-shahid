@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     );
     if (!records.length) return NextResponse.json({ error: "The selected content record was not found." }, { status: 404 });
 
-    const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
+    const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" };
 
     if (body.action === "prepare") {
       if (typeof body.file_name !== "string" || body.file_name.length > 180 ||
