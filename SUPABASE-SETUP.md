@@ -21,7 +21,7 @@ Add them to Production and Preview, save, then redeploy. Never put the service-r
 
 ## Current database capabilities
 
-The schema creates tables for literary works, books, journal entries, customer orders and order items. The server-side content API is protected by the existing author-admin session. Public book catalogue reads expose only published books.
+The schema creates tables for literary works, books, journal entries, customer orders, order items and contact messages. The author dashboard includes a content editor, inbox and order-management area. The public library, journal and bookstore read only published records. Physical print editions can be ordered using cash on delivery; the order function checks current prices and stock on the server and creates the order transactionally. Customers can track an order using its reference and checkout email.
 
 ## Important launch requirements
 
