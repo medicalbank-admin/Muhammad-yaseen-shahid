@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 703" role="img" aria-label="Muhammad Yaseen Shahid monogram logo">
+<rect width="610" height="703" fill="#fff"/>
+<g fill="#0874b9" stroke="#0874b9" stroke-width="8" stroke-linejoin="miter">
+<path d="M305 8 598 178 598 524 305 695 12 524 12 178Z" fill="none" stroke-width="13"/>
+<path d="M305 39 553 183 305 326 57 183Z"/>
+<path d="M45 211 292 354 292 650 45 507Z"/>
+<path d="M565 211 318 354 318 650 565 507Z"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="miter">
+<path d="M305 39 553 183 305 326 57 183Z"/>
+<path d="M45 211 292 354 292 650"/>
+<path d="M565 211 318 354 318 650"/>
+</g>
+<g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="500" text-anchor="middle">
+<text x="305" y="246" font-size="198" letter-spacing="-12">M</text>
+<text x="171" y="515" font-size="180">Y</text>
+<text x="442" y="515" font-size="180">S</text>
+</g>
+</svg>
