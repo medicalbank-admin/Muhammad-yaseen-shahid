@@ -79,7 +79,7 @@ export async function POST(request: Request) {
       const uploadUrl = result.url.startsWith("http")
         ? result.url
         : `${projectUrl}/storage/v1${result.url.startsWith("/") ? result.url : `/${result.url}`}`;
-      return NextResponse.json({ uploadUrl, path: objectPath, kind: body.kind }, { status: 200 });
+      return NextResponse.json({ uploadUrl, path: objectPath, kind: body.kind, contentType: spec.mime[0] }, { status: 200 });
     }
 
     if (body.action === "complete") {
