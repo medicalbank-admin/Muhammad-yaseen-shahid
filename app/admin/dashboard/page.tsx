@@ -1,0 +1,15 @@
+import { redirect } from "next/navigation";
+import Link from "next/link";
+import { isAdminSessionValid } from "@/lib/admin-auth";
+import AdminLogout from "./logout";
+
+const areas = [
+  { number: "01", title: "Literary works", detail: "Create and organise Urdu poetry, English poetry, prose and quotations.", status: "Content workspace pending" },
+  { number: "02", title: "Book catalogue", detail: "Prepare book editions, descriptions, cover artwork and pricing.", status: "Store connection pending" },
+  { number: "03", title: "Journal", detail: "Draft essays, reflections and long-form articles.", status: "Publishing connection pending" },
+  { number: "04", title: "Media library", detail: "Manage author portraits, book covers and private manuscripts.", status: "Private storage pending" },
+];
+export default async function AdminDashboard() {
+  if (!(await isAdminSessionValid())) redirect("/admin");
+  return <main className="admin-shell"><aside className="admin-sidebar"><Link href="/" className="admin-sidebrand"><b>YS</b><span>AUTHOR STUDIO<small>MUHAMMAD YASEEN SHAHID</small></span></Link><div className="admin-side-label">WORKSPACE</div><a className="admin-side-active" href="#overview">Overview</a><a href="#workspaces">Content studio</a><a href="#workspaces">Bookstore</a><a href="#workspaces">Journal</a><a href="#workspaces">Media library</a><div className="admin-sidebar-bottom"><span>PRIVATE AUTHOR AREA</span><AdminLogout/></div></aside><section className="admin-main"><header className="admin-topbar"><div><span className="admin-kicker">AUTHOR STUDIO / OVERVIEW</span><h1>Good to see you.</h1></div><Link href="/" className="admin-view-site">View public website ↗</Link></header><div className="admin-welcome" id="overview"><div><span className="admin-kicker">YOUR CREATIVE WORKSPACE</span><h2>A home for the <em>words</em> you share.</h2><p>Your private control room is established. Connect the publishing and store services to begin managing live content.</p></div><div className="admin-seal">YS<span>AUTHOR</span></div></div><div className="admin-section-heading" id="workspaces"><div><span className="admin-kicker">MANAGEMENT AREAS</span><h2>Studio workspaces</h2></div><span>PHASE 3 · FOUNDATION</span></div><div className="admin-area-grid">{areas.map(area=><article className="admin-area-card" key={area.number}><div className="admin-area-number">{area.number}</div><h3>{area.title}</h3><p>{area.detail}</p><div className="admin-area-status"><i/> {area.status}</div></article>)}</div><div className="admin-notice"><strong>Security and publishing status</strong><p>Login is protected by an HTTP-only, signed server session. Live editing and file uploads are intentionally not enabled until a database and private storage provider are configured. No content is being falsely reported as saved.</p></div><footer className="admin-footer">MUHAMMAD YASEEN SHAHID <span>PRIVATE AUTHOR STUDIO</span></footer></section></main>;
+}
