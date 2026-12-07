@@ -1,11 +1,10 @@
 "use client";
 import {useEffect,useState} from "react";
-import {useSearchParams} from "next/navigation";
 import Link from "next/link";
-type Entry={id:string;title:string;slug:string;category?:string;language?:string;excerpt?:string;body?:string;description?:string;format?:string;price?:number;inventory?:number;published:boolean;};
+type Entry={id:string;title:string;slug:string;category?:string;language?:string;excerpt?:string;body?:string;description?:string;format?:string;price?:number;inventory?:number;cover_url?:string|null;published:boolean;};
 const tabs=[{id:"works",label:"Literary works"},{id:"books",label:"Book catalogue"},{id:"journal",label:"Journal"}];
 export default function ContentStudio(){
- const params=useSearchParams(); const initial=params.get("type"); const [type,setType]=useState(initial==="books"||initial==="journal"?initial:"works");
+ const [type,setType]=useState("works");
  const [rows,setRows]=useState<Entry[]>([]); const [editing,setEditing]=useState<Entry|null>(null); const [loading,setLoading]=useState(true); const [saving,setSaving]=useState(false); const [error,setError]=useState(""); const [notice,setNotice]=useState("");
  const blank=():Entry=>({id:"",title:"",slug:"",category:type==="works"?"urdu-poetry":type==="journal"?"reflection":"",language:"ur",excerpt:"",body:"",description:"",format:"print",price:0,inventory:0,published:false});
  async function load(){setLoading(true);setError("");try{const r=await fetch("/api/admin/content/"+type);const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load content");setRows(d.rows||[]);}catch(e){setError(e instanceof Error?e.message:"Could not load content");}finally{setLoading(false);}}
