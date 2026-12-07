@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, X, Menu } from "lucide-react";
 
 const links = [
-  { href: "/#story", label: "The Author", note: "A little about the writer" },
+  { href: "/about", label: "The Author", note: "A little about the writer" },
   { href: "/library", label: "Literary Library", note: "Poetry, prose & reflections" },
   { href: "/books", label: "Bookstore", note: "Print & digital editions" },
   { href: "/journal", label: "Journal", note: "Ideas, essays & observations" },
@@ -34,7 +34,7 @@ export default function SiteNavigation() {
         <span>MUHAMMAD YASEEN SHAHID<small>AUTHOR · POET · RESEARCHER</small></span>
       </Link>
       <nav aria-label="Main navigation">
-        <Link href="/#story">THE AUTHOR</Link><Link href="/library">WRITING</Link>
+        <Link href="/about">THE AUTHOR</Link><Link href="/library">WRITING</Link>
         <Link href="/books">BOOKS</Link><Link href="/journal">JOURNAL</Link>
       </nav>
       <Link className="ed-contact-link" href="/#contact">LET'S CONNECT <ArrowUpRight size={14}/></Link>
