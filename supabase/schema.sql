@@ -75,7 +75,10 @@ alter table public.order_items enable row level security;
 -- No anonymous table writes. The website uses the service-role key only on
 -- server routes; never expose that key in a NEXT_PUBLIC_ variable.
 revoke all on public.literary_works, public.books, public.journal_entries, public.orders, public.order_items from anon, authenticated;
-grant select on public.books to anon, authenticated;
+grant select (
+  id, title, slug, description, cover_url, format, price, currency,
+  inventory, featured, published, created_at, updated_at
+) on public.books to anon, authenticated;
 drop policy if exists "Public may read published books" on public.books;
 drop policy if exists "Public may read published books" on public.books;
 create policy "Public may read published books" on public.books for select to anon, authenticated using (published = true);
