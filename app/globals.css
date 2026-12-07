@@ -205,3 +205,35 @@
 .studio-draft{color:#9a8054}
 .studio-empty{padding:45px 20px;text-align:center;border:1px dashed #d2cabb;color:#817b6f;font-size:11px}
 @media(max-width:760px){.studio-shell{grid-template-columns:1fr}.studio-sidebar{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.studio-brand{grid-column:1/-1;padding-bottom:15px}.studio-label{grid-column:1/-1;margin:7px 0}.studio-sidebar button,.studio-side-link{padding:10px 8px;font-size:9px}.studio-public-link{grid-column:1/-1;margin-top:5px}.studio-main{padding:25px 16px}.studio-heading{align-items:start;flex-direction:column}.studio-heading h1{font-size:40px}.studio-editor{grid-template-columns:1fr;padding:16px}.studio-editor-head,.studio-editor label,.studio-editor label:has(textarea),.studio-editor label:has(.studio-body),.studio-publish,.studio-actions{grid-column:1}.studio-row{grid-template-columns:1fr auto;gap:9px}.studio-row>button{grid-row:2}.studio-row .studio-live,.studio-row .studio-draft{grid-column:2}.studio-two{grid-template-columns:1fr 1fr}}
+
+/* Live catalogue and published writing */
+.library-group{padding:24px 0 10px;border-bottom:1px solid var(--line)}
+.library-group-heading{display:flex;justify-content:space-between;align-items:center;padding:8px 0 14px;color:#89795d}
+.library-entry{display:grid;grid-template-columns:.55fr 1.5fr auto;gap:24px;align-items:center;padding:27px 0;border-top:1px solid #e2ddd3}
+.library-entry h2{font:600 27px 'Cormorant Garamond';margin:0 0 8px}
+.library-entry .entry-note{margin:0}
+.library-entry .coming{white-space:nowrap}
+.live-book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:45px 0}
+.live-book-card{padding:15px;border:1px solid #ded8cb;background:#f9f7f1}
+.live-book-cover{height:310px;background:#e8e2d6;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:20px}
+.live-book-cover img{width:100%;height:100%;object-fit:cover}
+.live-cover-placeholder{width:78%;height:86%;background:linear-gradient(145deg,#363a32,#20231e);border:1px solid #a78f68;color:#d9c4a3;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:22px 12px;font:italic 38px 'Cormorant Garamond';text-align:center}
+.live-cover-placeholder small{font:700 7px Manrope;letter-spacing:1.4px}
+.live-cover-placeholder strong{font:500 24px 'Cormorant Garamond'}
+.live-book-card h2{font:600 26px 'Cormorant Garamond';margin:8px 0}
+.live-book-card>p{font-size:10px;line-height:1.8;color:#6d6a61;min-height:38px}
+.live-book-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ded8cb;padding-top:14px}
+.live-book-bottom strong{font:700 13px Manrope}
+.live-book-bottom span{font-size:7px;letter-spacing:1px;color:#7b765f}
+.journal-live-list{padding:35px 0}
+.journal-live-list article{display:grid;grid-template-columns:.55fr 1.5fr 35px;gap:20px;align-items:center;padding:27px 0;border-bottom:1px solid var(--line)}
+.journal-live-list article>span{font-size:8px;letter-spacing:1.2px;color:#92836a}
+.journal-live-list h2{font:600 29px 'Cormorant Garamond';margin:0}
+.journal-live-list p{font-size:11px;color:#706d63;line-height:1.8}
+.journal-live-list a{color:#9a8054}
+.literary-detail{padding:70px 0 100px;max-width:850px;margin:auto}
+.literary-detail h1{font:600 clamp(44px,7vw,76px)/1.1 'Cormorant Garamond';margin:22px 0}
+.literary-detail .detail-excerpt{font:italic 24px/1.5 'Cormorant Garamond';color:#82704f;border-left:2px solid #ad9367;padding-left:20px;margin:35px 0}
+.literary-detail .detail-body{white-space:pre-wrap;font:500 14px/2.15 Manrope,sans-serif;color:#4f4e47}
+.literary-detail .detail-body[dir=rtl]{font:400 20px/2.4 'Noto Nastaliq Urdu',serif;text-align:right}
+@media(max-width:700px){.library-entry{grid-template-columns:1fr;gap:12px;padding:20px 0}.library-entry .coming{justify-self:start}.live-book-grid{grid-template-columns:1fr;padding:28px 0}.live-book-cover{height:360px}.journal-live-list article{grid-template-columns:1fr 30px;gap:10px}.journal-live-list article>span{grid-column:1/-1}.journal-live-list h2{font-size:25px}}
