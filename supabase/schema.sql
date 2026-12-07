@@ -91,3 +91,33 @@ create table if not exists public.contact_messages (
 );
 alter table public.contact_messages enable row level security;
 revoke all on public.contact_messages from anon, authenticated;
+
+-- Atomic cash-on-delivery order placement. The client never supplies prices.
+create or replace function public.create_book_order(
+ p_customer_name text,p_email text,p_phone text,p_shipping_address text,p_city text,p_customer_note text,p_items jsonb
+) returns jsonb language plpgsql security definer set search_path=public as $$
+declare item jsonb; b public.books%rowtype; q integer; total_amount numeric(12,2):=0; new_order public.orders%rowtype;
+begin
+ if jsonb_typeof(p_items)<>'array' or jsonb_array_length(p_items)<1 or jsonb_array_length(p_items)>20 then raise exception 'Invalid cart.'; end if;
+ for item in select * from jsonb_array_elements(p_items) loop
+  q:=(item->>'quantity')::integer;
+  if q<1 or q>20 then raise exception 'Invalid quantity.'; end if;
+  select * into b from public.books where id=(item->>'book_id')::uuid and published=true for update;
+  if not found then raise exception 'A selected book is no longer available.'; end if;
+  if b.format='digital' then raise exception 'Digital checkout is not open yet.'; end if;
+  if b.inventory<q then raise exception 'Insufficient stock for %.',b.title; end if;
+  total_amount:=total_amount+(b.price*q);
+ end loop;
+ insert into public.orders(customer_name,email,phone,shipping_address,city,payment_method,payment_status,status,total,customer_note)
+ values(p_customer_name,p_email,p_phone,p_shipping_address,p_city,'cash_on_delivery','unverified','pending',total_amount,p_customer_note)
+ returning * into new_order;
+ for item in select * from jsonb_array_elements(p_items) loop
+  q:=(item->>'quantity')::integer;
+  select * into b from public.books where id=(item->>'book_id')::uuid for update;
+  update public.books set inventory=inventory-q,updated_at=now() where id=b.id;
+  insert into public.order_items(order_id,book_id,book_title,quantity,unit_price) values(new_order.id,b.id,b.title,q,b.price);
+ end loop;
+ return jsonb_build_object('id',new_order.id,'order_number',new_order.order_number,'total',new_order.total);
+end; $$;
+revoke all on function public.create_book_order(text,text,text,text,text,text,jsonb) from public,anon,authenticated;
+grant execute on function public.create_book_order(text,text,text,text,text,text,jsonb) to service_role;
