@@ -46,7 +46,7 @@ export default async function AdminDashboard() {
 
   return <main className="admin-shell">
     <aside className="admin-sidebar">
-      <Link href="/" className="admin-sidebrand"><b>YS</b><span>AUTHOR STUDIO<small>MUHAMMAD YASEEN SHAHID</small></span></Link>
+      <Link href="/" className="admin-sidebrand"><img src="/author-logo.svg" alt="" /><span>AUTHOR STUDIO<small>MUHAMMAD YASEEN SHAHID</small></span></Link>
       <div className="admin-side-label">WORKSPACE</div>
       <a className="admin-side-active" href="#overview">Overview</a>
       <Link href="/admin/dashboard/content">Content studio</Link>
@@ -59,7 +59,7 @@ export default async function AdminDashboard() {
     </aside>
     <section className="admin-main">
       <header className="admin-topbar"><div><span className="admin-kicker">AUTHOR STUDIO / OVERVIEW</span><h1>Good to see you.</h1></div><Link href="/" className="admin-view-site">View public website ↗</Link></header>
-      <div className="admin-welcome" id="overview"><div><span className="admin-kicker">YOUR CREATIVE WORKSPACE</span><h2>A home for the <em>words</em> you share.</h2><p>Manage your literary works, books, journal, correspondence and customer orders from one private publishing workspace.</p></div><div className="admin-seal">YS<span>AUTHOR</span></div></div>
+      <div className="admin-welcome" id="overview"><div><span className="admin-kicker">YOUR CREATIVE WORKSPACE</span><h2>A home for the <em>words</em> you share.</h2><p>Manage your literary works, books, journal, correspondence and customer orders from one private publishing workspace.</p></div><div className="admin-seal"><img src="/author-logo.svg" alt="" /><span>AUTHOR</span></div></div>
       <div className="admin-live-status"><span className={databaseReady ? "admin-status-dot is-live" : "admin-status-dot"}></span>{databaseReady ? "SUPABASE CONNECTED · LIVE DATA" : "DATABASE NOT CONNECTED · CHECK SUPABASE SETUP"}</div>
       <div className="admin-metrics">
         <Link href="/admin/dashboard/orders"><span>VERIFIED SALES</span><strong>PKR {databaseReady ? verifiedSales.toLocaleString("en-PK") : "—"}</strong><small>Payments confirmed by the author</small></Link>
