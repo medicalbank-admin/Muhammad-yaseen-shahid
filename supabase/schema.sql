@@ -79,3 +79,15 @@ grant select on public.books to anon, authenticated;
 drop policy if exists "Public may read published books" on public.books;
 drop policy if exists "Public may read published books" on public.books;
 create policy "Public may read published books" on public.books for select to anon, authenticated using (published = true);
+
+create table if not exists public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  email text not null,
+  subject text not null,
+  message text not null,
+  created_at timestamptz not null default now(),
+  read_at timestamptz
+);
+alter table public.contact_messages enable row level security;
+revoke all on public.contact_messages from anon, authenticated;
