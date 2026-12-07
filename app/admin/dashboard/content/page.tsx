@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 type Entry={id:string;title:string;slug:string;category?:string;language?:string;excerpt?:string;body?:string;description?:string;format?:string;price?:number;currency?:string;inventory?:number;cover_url?:string|null;image_url?:string|null;digital_file_path?:string|null;manuscript_path?:string|null;featured?:boolean;sort_order?:number;published:boolean;};
 const tabs=[{id:"works",label:"Literary works"},{id:"books",label:"Book catalogue"},{id:"journal",label:"Journal"}];
-function makeSlug(value:string){return value.normalize("NFKD").toLowerCase().trim().replace(/[^a-z0-9\s-]/g,"").replace(/[\s-]+/g,"-").replace(/^-|-$/g,"");}
+function makeSlug(value:string){const slug=value.normalize("NFKD").toLowerCase().trim().replace(/[^a-z0-9\s-]/g,"").replace(/[\s-]+/g,"-").replace(/^-|-$/g,"");return slug||`work-${Date.now().toString(36)}`;}
 export default function ContentStudio(){
  const [type,setType]=useState("works");
  const [rows,setRows]=useState<Entry[]>([]); const [editing,setEditing]=useState<Entry|null>(null); const [loading,setLoading]=useState(true); const [saving,setSaving]=useState(false); const [error,setError]=useState(""); const [notice,setNotice]=useState(""); const [uploading,setUploading]=useState(false);
