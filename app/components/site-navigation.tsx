@@ -5,9 +5,9 @@ import Link from "next/link";
 import { ArrowUpRight, X, Menu } from "lucide-react";
 
 const links = [
+  { href: "/books", label: "Bookstore", note: "Print & digital editions" },
   { href: "/about", label: "The Author", note: "A little about the writer" },
   { href: "/library", label: "Literary Library", note: "Poetry, prose & reflections" },
-  { href: "/books", label: "Bookstore", note: "Print & digital editions" },
   { href: "/journal", label: "Journal", note: "Ideas, essays & observations" },
   { href: "/contact", label: "Contact", note: "Correspondence & enquiries" },
 ];
@@ -34,8 +34,8 @@ export default function SiteNavigation() {
         <span>MUHAMMAD YASEEN SHAHID<small>AUTHOR · POET · RESEARCHER</small></span>
       </Link>
       <nav aria-label="Main navigation">
-        <Link href="/about">THE AUTHOR</Link><Link href="/library">WRITING</Link>
-        <Link href="/books">BOOKS</Link><Link href="/journal">JOURNAL</Link>
+        <Link href="/books">BOOKSTORE</Link><Link href="/about">THE AUTHOR</Link>
+        <Link href="/library">WRITING</Link><Link href="/journal">JOURNAL</Link>
       </nav>
       <Link className="ed-contact-link" href="/contact">LET'S CONNECT <ArrowUpRight size={14}/></Link>
       <button className={`ed-mobile-menu ${open ? "is-open" : ""}`} type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="ed-mobile-panel" onClick={() => setOpen(value => !value)}>
