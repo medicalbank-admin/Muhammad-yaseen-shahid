@@ -237,3 +237,24 @@
 .literary-detail .detail-body{white-space:pre-wrap;font:500 14px/2.15 Manrope,sans-serif;color:#4f4e47}
 .literary-detail .detail-body[dir=rtl]{font:400 20px/2.4 'Noto Nastaliq Urdu',serif;text-align:right}
 @media(max-width:700px){.library-entry{grid-template-columns:1fr;gap:12px;padding:20px 0}.library-entry .coming{justify-self:start}.live-book-grid{grid-template-columns:1fr;padding:28px 0}.live-book-cover{height:360px}.journal-live-list article{grid-template-columns:1fr 30px;gap:10px}.journal-live-list article>span{grid-column:1/-1}.journal-live-list h2{font-size:25px}}
+
+/* Contact page and author inbox */
+.contact-layout{display:grid;grid-template-columns:.8fr 1fr;gap:12%;padding:65px 0 100px}
+.contact-intro h2{font:600 38px/1.15 'Cormorant Garamond';margin:22px 0}
+.contact-intro p{font-size:12px;line-height:2;color:#6d6a61;margin-bottom:35px}
+.contact-form{display:grid;gap:17px}
+.contact-form label{display:grid;gap:7px;font-size:9px;font-weight:800;letter-spacing:.8px;color:#777064}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid #d8d1c4;background:#fbfaf6;padding:13px;font:500 12px Manrope;color:#292a25;outline-color:#a58b5b}
+.contact-form textarea{resize:vertical;min-height:150px}
+.contact-form button{justify-self:start;border:0;cursor:pointer}
+.contact-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.contact-success,.contact-error{font-size:10px;font-weight:700;padding:12px;background:#e8eee5;color:#426348}
+.contact-error{background:#f4e5df;color:#8a332b}
+.inbox-message{padding:22px 0;border-bottom:1px solid #dcd5c8}
+.inbox-meta{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:9px}
+.inbox-meta span:nth-child(2){color:#898477}
+.inbox-message>a{display:inline-block;margin-top:8px;font-size:10px;color:#8a7654;text-decoration:underline}
+.inbox-message h2{font:600 24px 'Cormorant Garamond';margin:10px 0}
+.inbox-message p{white-space:pre-wrap;font-size:11px;line-height:1.9;color:#5d5a52}
+.inbox-message button{border:1px solid #d5cdbc;background:transparent;padding:9px 13px;font:800 8px Manrope;cursor:pointer}
+@media(max-width:700px){.contact-layout{grid-template-columns:1fr;gap:35px;padding:40px 0 65px}.contact-intro h2{font-size:33px}}
