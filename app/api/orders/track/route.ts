@@ -19,14 +19,18 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "A valid order reference and email are required." }, { status: 400 });
   }
   try {
-    const rows = await contentRequest<TrackedOrder[]>(
-      `orders?select=order_number,status,payment_status,total,created_at,customer_name,order_items(book_id,book_title)&order_number=eq.${encodeURIComponent(number)}&email=eq.${encodeURIComponent(email)}&limit=1`,
+    const matches = await contentRequest<{ id: string }[]>(
+      `orders?select=id&order_number=eq.${encodeURIComponent(number)}&email=eq.${encodeURIComponent(email)}&limit=1`,
     );
-    if (!rows.length) return NextResponse.json({ error: "No matching order was found." }, { status: 404 });
-    return NextResponse.json({ order: rows[0] });
+    if (!matches.length) return NextResponse.json({ error: "No matching order was found." }, { status: 404 });
+
+    const orders = await contentRequest<TrackedOrder[]>(
+      `orders?select=order_number,status,payment_status,total,created_at,customer_name,order_items(book_id,book_title)&email=eq.${encodeURIComponent(email)}&order=created_at.desc`,
+    );
+    return NextResponse.json({ orders }, { headers: { "Cache-Control": "no-store, private" } });
   } catch (error) {
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Tracking is unavailable." },
+      { error: error instanceof Error ? error.message : "Purchase history is unavailable." },
       { status: 503 },
     );
   }
