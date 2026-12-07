@@ -1,30 +1,60 @@
-# Publishing database setup
+# Publishing database and secure file setup
 
-The author website uses Supabase's free tier for persistent publishing and bookstore data. A free project is sufficient to begin; monitor its free-tier limits. Do not enable a paid plan or add a payment card just to follow these steps.
+The author website uses Supabase's free tier for publishing data and file storage. A free project is sufficient to begin; monitor free-tier limits. Do not enable a paid plan or add a payment card just to follow these steps.
 
 ## 1. Create the database
 
-1. Create a Supabase account and a new project.
-2. Open **SQL Editor** in the Supabase dashboard.
-3. Open the repository file `supabase/schema.sql`, copy all its contents, paste into SQL Editor and run it.
-4. In **Project Settings → API**, copy the Project URL and the service-role (secret) key.
+1. Open your Supabase project and choose **SQL Editor**.
+2. Open **supabase/schema.sql** in this GitHub repository, copy all of it, paste into SQL Editor and run it.
+3. If you have not already run it, run **supabase/image-storage.sql** to create the public **author-media** bucket for book covers and editorial images.
+4. Run **supabase/private-storage.sql**. It creates two **private** buckets:
+   - **private-manuscripts** — unpublished manuscripts and source documents.
+   - **paid-ebooks** — PDF / EPUB files delivered only after payment verification.
+5. Run **supabase/digital-checkout.sql** to enable bank-transfer orders for ready digital editions. Existing COD print-book checkout remains available.
 
-## 2. Add Vercel environment variables
+Run each script once. The scripts use safe IF NOT EXISTS / upsert operations where applicable.
 
-In Vercel → this project → Settings → Environment Variables, add:
+## 2. Configure Vercel
 
-- `SUPABASE_URL` — the Project URL.
-- `SUPABASE_SERVICE_ROLE_KEY` — the service-role secret key.
-- Keep the existing `AUTHOR_ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
+In Vercel → this project → Settings → Environment Variables, add or confirm:
 
-Add them to Production and Preview, save, then redeploy. Never put the service-role key in GitHub or a `NEXT_PUBLIC_` variable. It is used only by server routes.
+- **SUPABASE_URL** — the root Project URL, for example https://YOUR-PROJECT-REF.supabase.co (do not append /rest/v1).
+- **SUPABASE_SERVICE_ROLE_KEY** — the service-role secret key.
+- **AUTHOR_ADMIN_PASSWORD** — your private author-dashboard password.
+- **ADMIN_SESSION_SECRET** — a random secret of at least 32 characters.
 
-## Current database capabilities
+Add them to Production and Preview, save, then redeploy. Never put the service-role key in GitHub or a NEXT_PUBLIC_ variable. It is used only by server routes. Never paste it into chat.
 
-The schema creates tables for literary works, books, journal entries, customer orders, order items and contact messages. The author dashboard includes a content editor, inbox and order-management area. The public library, journal and bookstore read only published records. Physical print editions can be ordered using cash on delivery; the order function checks current prices and stock on the server and creates the order transactionally. Customers can track an order using its reference and checkout email.
+## 3. Publish a literary work or book
 
-## Important launch requirements
+1. Open /admin and sign in.
+2. Open **Content studio**.
+3. Create and save the work or book first.
+4. Edit that saved record to attach a private manuscript or eBook file. The private-file field appears only after the record has an ID.
+5. Upload a book cover or public editorial image through its separate image field.
 
-The print-book checkout currently supports cash on delivery only. It creates pending orders, calculates prices on the server, checks and deducts stock, and provides order lookup by order reference plus checkout email. Shipping charges are not calculated by the website; the customer is told they will be confirmed separately before dispatch. The administrator must review orders and update fulfilment/payment status.
+The public **author-media** bucket is for images only. Never upload paid eBooks or unpublished manuscripts there. The private upload endpoint stores only object paths in the database; it does not create public URLs.
 
-Digital editions are listed as forthcoming and cannot be purchased yet. Private storage, verified digital payment, secure reader-library delivery, bank-transfer instructions, and upload management still need to be configured before selling eBooks. Do not publish paid manuscript or eBook files through public URLs.
+## 4. Digital order and download flow
+
+- A digital edition can be added to the cart only after its private PDF / EPUB has been attached.
+- Customers place a bank-transfer order. The website does not pretend that payment has been received.
+- The customer contacts the author through the Contact page and includes the order reference to receive payment instructions.
+- In **Customer orders**, verify the payment manually by changing payment status to **verified**.
+- The customer enters the order reference and checkout email in **Order tracking**. A download link appears only for verified purchases.
+- The download route checks order ownership, payment status and the purchased book, then issues a short-lived signed link. The underlying bucket remains private.
+
+This initial release uses manual payment verification; no payment gateway or automatic bank reconciliation is connected. Do not mark an order verified until funds have actually arrived.
+
+## 5. Database permissions
+
+The private-storage script grants the server's service_role access to publishing and order tables. It also limits public books reads to catalogue metadata so anonymous visitors cannot query digital_file_path. Do not grant public access to manuscript paths, order records, contact messages or private storage objects.
+
+## Current capabilities
+
+- Public author website, literary library, journal, bookstore and contact form.
+- Author-only publishing studio with image uploads and private manuscript / eBook uploads.
+- Customer cart, COD print orders, manual bank-transfer orders, order tracking and an order-management dashboard.
+- Private digital delivery after the author verifies payment.
+
+Shipping charges are not calculated by the website; the customer is told they will be confirmed separately before dispatch. Digital access is not automatic until the author verifies payment.
