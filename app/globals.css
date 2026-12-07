@@ -280,3 +280,4 @@
 
 /* Secure digital-library access status */
 .tracked-order-items{margin-top:25px;border-top:1px solid #d8d0c2;padding-top:18px}.tracked-order-items h3{font:600 22px 'Cormorant Garamond';margin:0 0 12px}.tracked-order-items>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #ded7ca;font-size:10px}.tracked-order-items a{font-size:8px;letter-spacing:1px;font-weight:800;color:#876c47;text-decoration:underline}.tracked-order-items small{font-size:9px;color:#827b6d}@media(max-width:600px){.tracked-order-items>div{align-items:flex-start;flex-direction:column}}
+.studio-private-link{display:inline-flex;align-items:center;justify-self:start;width:max-content;max-width:100%;padding:9px 0;color:#856c49;font-size:8px;font-weight:800;letter-spacing:1px;text-decoration:underline;text-underline-offset:4px;transition:color .2s}.studio-private-link:hover{color:#7d302b}
