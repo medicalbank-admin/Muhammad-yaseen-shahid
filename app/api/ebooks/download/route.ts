@@ -32,7 +32,7 @@ export async function GET(request: Request) {
     }
 
     const books = await contentRequest<Book[]>(
-      `books?select=digital_file_path,format&id=eq.${encodeURIComponent(bookId)}&published=eq.true&limit=1`,
+      `books?select=digital_file_path,format&id=eq.${encodeURIComponent(bookId)}&limit=1`,
     );
     const book = books[0];
     if (!book?.digital_file_path || !["digital", "both"].includes(book.format)) {
