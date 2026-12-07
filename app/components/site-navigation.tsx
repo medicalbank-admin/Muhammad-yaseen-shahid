@@ -30,7 +30,7 @@ export default function SiteNavigation() {
   return <>
     <header className="ed-nav">
       <Link href="/" className="ed-brand" onClick={() => setOpen(false)}>
-        <span className="ed-monogram">YS</span>
+        <img className="ed-brand-logo" src="/author-logo.svg" alt="Muhammad Yaseen Shahid logo" />
         <span>MUHAMMAD YASEEN SHAHID<small>AUTHOR · POET · RESEARCHER</small></span>
       </Link>
       <nav aria-label="Main navigation">
@@ -44,7 +44,7 @@ export default function SiteNavigation() {
     </header>
     <div className={`ed-menu-backdrop ${open ? "visible" : ""}`} onClick={() => setOpen(false)} aria-hidden="true"/>
     <aside id="ed-mobile-panel" className={`ed-mobile-panel ${open ? "visible" : ""}`} aria-hidden={!open}>
-      <div className="ed-panel-top"><span>EXPLORE THE WEBSITE</span><span>YS. / 2026</span></div>
+      <div className="ed-panel-top"><span>EXPLORE THE WEBSITE</span><span>OFFICIAL MARK / 2026</span></div>
       <div className="ed-panel-links">
         {links.map((link, index) => <Link href={link.href} key={link.href} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
           <span className="ed-panel-number">0{index + 1}</span><span className="ed-panel-link-copy"><strong>{link.label}</strong><small>{link.note}</small></span><ArrowUpRight className="ed-panel-arrow" size={20}/>
