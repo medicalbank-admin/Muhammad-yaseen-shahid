@@ -1,13 +1,61 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Feather, Mail, Instagram, Quote, Sparkles, Menu } from "lucide-react";
-const works=[["POETRY · URDU","The Language of Silence","Verses on longing, memory and the things left unsaid.","SELECTED WRITING"],["REFLECTIONS · ENGLISH","Between Thought & Feeling","Fragments of a mind searching for meaning in ordinary life.","FROM THE NOTEBOOK"],["PROSE · ESSAYS","A Study of Being","Notes on identity, society and the human condition.","IN THE JOURNAL"]];
-const books=[["A Book Yet to Be Named","PRINT EDITION","Publication forthcoming"],["Collected Words","DIGITAL EDITION","Coming soon"],["The Quiet Chapter","LIMITED EDITION","In preparation"]];
-export default function Home(){return <main><div className="announcement">A QUIET PLACE FOR WORDS THAT MATTER <i>✳</i> THE OFFICIAL WEBSITE</div>
-<header className="nav wrap"><a className="wordmark" href="#"><b>YS.</b><span>MUHAMMAD YASEEN SHAHID<small>POET · AUTHOR · RESEARCHER</small></span></a><nav><a href="#about">About</a><a href="/library">Writing</a><a href="/books">Bookstore</a><a href="/journal">Journal</a><a href="#contact">Contact</a></nav><a className="nav-cta" href="#books">Explore the books ↗</a><a className="mobile-menu" href="#writing" aria-label="Explore sections"><Menu/></a></header>
-<section className="hero wrap"><div className="hero-copy"><div className="eyebrow">— &nbsp; A LIFE IN WORDS</div><h1>Some thoughts<br/>are too deep<br/>to <em>stay silent.</em></h1><p>Poetry, reflections and ideas shaped by the beautiful complexity of being human.</p><div className="actions"><a className="button dark" href="/library">Discover my writing <ArrowRight size={15}/></a><a className="under" href="#about">A little about me ↓</a></div><div className="signature">Muhammad Yaseen Shahid <span>—</span></div></div><div className="hero-art"><div className="art-photo"/><div className="art-frame"/><div className="art-stamp"><Feather/><small>THE<br/>WRITTEN<br/>WORD</small></div><div className="art-caption">WORDS · WONDER · WISDOM</div></div><div className="hero-foot">SCROLL TO EXPLORE <span/> EST. IN WORDS & WONDER</div></section>
-<section className="intro" id="about"><div className="wrap intro-grid"><div className="eyebrow">01 — THE AUTHOR</div><div><h2>I write to understand the world — and perhaps, a little better, <em>to understand ourselves.</em></h2><p>I am Muhammad Yaseen Shahid: a poet, author, writer and researcher drawn to the meeting place of language, ideas and human experience. This is my personal literary space — a home for work in progress, published words and thoughts worth keeping.</p><a className="under" href="#contact">A note from the author ↗</a></div><div className="portrait"><span>YS</span><small>AUTHOR PORTRAIT<br/>TO BE ADDED</small></div></div></section>
-<section className="section wrap" id="writing"><div className="section-head"><div><div className="eyebrow">02 — THE WRITING</div><h2>Words from<br/><em>different worlds.</em></h2></div><p>Some written in verse.<br/>Some found in reflection.<br/>All part of the same conversation.</p></div><div className="work-grid">{works.map((w,i)=><article className="work" key={w[1]}><div className="work-top"><span>0{i+1}</span><span>{w[0]}</span></div><div className="symbol">{i===0?<Quote/>:i===1?<Sparkles/>:<Feather/>}</div><h3>{w[1]}</h3><p>{w[2]}</p><div className="work-bottom">{w[3]} <ArrowUpRight size={16}/></div></article>)}</div><div className="center"><a className="under" href="/journal">Explore the journal →</a></div></section>
-<section className="quote"><div className="qmark">“</div><p>When the fish speaks of the crocodile,<br/>you must listen and believe.</p><small>— MUHAMMAD YASEEN SHAHID</small></section>
-<section className="books" id="books"><div className="wrap"><div className="section-head"><div><div className="eyebrow">03 — THE BOOKSTORE</div><h2>Stories made<br/><em>to be held.</em></h2></div><p>A growing collection of books and editions.<br/>Discover the words, then make them yours.</p></div><div className="book-grid">{books.map((b,i)=><article key={b[0]}><div className={`book-cover cover-${i}`}><div className="cover-frame"><small>MUHAMMAD YASEEN SHAHID</small><span>{i===0?"✳":i===1?"YS":"✧"}</span><strong>{b[0]}</strong><small>A WORK IN WORDS</small></div><label>{b[1]}</label></div><h3>{b[0]}</h3><p>{b[2]}</p></article>)}</div><div className="catalog-note">The bookstore is being prepared. Titles shown are editorial placeholders, not available products.</div></div></section>
-<section className="section wrap journal" id="journal"><div className="journal-card"><div className="eyebrow">04 — THE JOURNAL</div><div className="journal-row"><div><h2>An open notebook<br/>for <em>curious minds.</em></h2><p>Essays, observations, personal notes and conversations with ideas — gathered in one evolving journal.</p></div><a className="button outline" href="#contact">Stay in the conversation ↗</a></div><div className="journal-foot">THOUGHTS IN PROGRESS <span>READ · REFLECT · RETURN</span></div></div></section>
-<section className="contact" id="contact"><div className="wrap contact-grid"><div><div className="eyebrow">05 — GET IN TOUCH</div><h2>Every good<br/>conversation<br/>starts <em>somewhere.</em></h2></div><div><p>For literary collaborations, speaking invitations, interviews, publishing enquiries or simply to share a thought — I would be glad to hear from you.</p><a className="button light" href="mailto:hello@muhammadyaseenshahid.com">Write a message <Mail size={16}/></a><div className="social"><Instagram size={15}/> SOCIAL LINKS WILL BE ADDED HERE</div></div></div></section>
-<footer><div className="wrap footer-top"><a className="wordmark" href="#"><b>YS.</b><span>MUHAMMAD YASEEN SHAHID<small>POET · AUTHOR · RESEARCHER</small></span></a><span>WORDS THAT REMAIN.</span><a href="#">BACK TO TOP ↑</a></div><div className="wrap footer-bottom">© {new Date().getFullYear()} MUHAMMAD YASEEN SHAHID. ALL RIGHTS RESERVED.<span>MADE WITH THOUGHT & INTENTION.</span></div></footer></main>}
+import { ArrowUpRight, ArrowRight, Menu, Instagram, Mail } from "lucide-react";
+
+export default function Home() {
+  return <main className="editorial-home">
+    <div className="ed-topline"><span>THE PERSONAL WEBSITE OF</span><span>POETRY · IDEAS · THE WRITTEN WORD</span><span>PAKISTAN&nbsp; / &nbsp;WORLDWIDE</span></div>
+    <header className="ed-nav">
+      <a href="/" className="ed-brand"><span className="ed-monogram">YS</span><span>MUHAMMAD YASEEN SHAHID<small>AUTHOR · POET · RESEARCHER</small></span></a>
+      <nav><a href="#story">THE AUTHOR</a><a href="/library">WRITING</a><a href="/books">BOOKS</a><a href="/journal">JOURNAL</a></nav>
+      <a className="ed-contact-link" href="#contact">LET'S CONNECT <ArrowUpRight size={14}/></a>
+      <a className="ed-mobile-menu" href="#explore" aria-label="Explore"><Menu/></a>
+    </header>
+
+    <section className="ed-hero" id="explore">
+      <div className="ed-hero-copy">
+        <div className="ed-overline"><span>01</span><i/> A LIFE OBSERVED THROUGH WORDS</div>
+        <h1>Muhammad<br/>Yaseen <em>Shahid.</em></h1>
+        <div className="ed-hero-bottom">
+          <p>Writing about the things we feel, the questions we carry, and the world we are still learning to understand.</p>
+          <a href="/library" className="ed-round-link">EXPLORE<br/>THE WRITING <ArrowUpRight size={19}/></a>
+        </div>
+        <div className="ed-hero-index"><span>POET</span><span>WRITER</span><span>RESEARCHER</span></div>
+      </div>
+      <div className="ed-hero-image">
+        <div className="ed-image-overlay"/>
+        <div className="ed-image-caption"><span>THE ART OF PAYING ATTENTION</span><span>01 / 04</span></div>
+        <div className="ed-image-note">WORDS<br/>THAT<br/><i>REMAIN.</i></div>
+      </div>
+      <div className="ed-hero-side">AN INDEPENDENT LITERARY SPACE&nbsp; — &nbsp;EST. IN WORDS</div>
+    </section>
+
+    <section className="ed-manifesto" id="story">
+      <div className="ed-section-tag"><span>02</span> A NOTE ON THE WORK</div>
+      <div className="ed-manifesto-content"><h2>Some things are too important to be <em>left unsaid.</em></h2><div><p>I am Muhammad Yaseen Shahid. This is a space for my poetry, prose, reflections and ongoing inquiries — a place where language meets lived experience, and where a thought is given the time it deserves.</p><a href="/journal" className="ed-text-link">A LITTLE MORE ABOUT THE AUTHOR <ArrowUpRight size={14}/></a></div></div>
+    </section>
+
+    <section className="ed-writing">
+      <div className="ed-section-heading"><div><div className="ed-section-tag"><span>03</span> THE LITERARY WORLD</div><h2>Different forms.<br/><em>One inner voice.</em></h2></div><a href="/library" className="ed-text-link">ENTER THE LIBRARY <ArrowUpRight size={14}/></a></div>
+      <div className="ed-writing-grid">
+        <a href="/library#urdu" className="ed-writing-card ed-urdu"><span className="ed-card-no">01 / اردو</span><div className="ed-urdu-word" lang="ur" dir="rtl">شاعری</div><div className="ed-card-foot"><span>URDU POETRY</span><ArrowUpRight/></div></a>
+        <a href="/library" className="ed-writing-card ed-english"><span className="ed-card-no">02 / VERSE</span><h3>Poetry<br/><em>in English.</em></h3><div className="ed-card-foot"><span>ENGLISH POETRY</span><ArrowUpRight/></div></a>
+        <a href="/library" className="ed-writing-card ed-prose"><span className="ed-card-no">03 / THOUGHT</span><h3>Essays &<br/><em>reflections.</em></h3><div className="ed-card-foot"><span>PROSE · IDEAS · NOTES</span><ArrowUpRight/></div></a>
+      </div>
+    </section>
+
+    <section className="ed-quote">
+      <div className="ed-quote-mark">“</div><div className="ed-quote-body"><div className="ed-section-tag"><span>04</span> A LINE TO REMEMBER</div><blockquote>When the fish speaks of the crocodile, you must listen and believe.</blockquote><div className="ed-quote-author"><span/> MUHAMMAD YASEEN SHAHID</div></div><div className="ed-quote-number">04</div>
+    </section>
+
+    <section className="ed-bookstore">
+      <div className="ed-book-copy"><div className="ed-section-tag"><span>05</span> THE BOOKSTORE</div><h2>Words, gathered<br/>between <em>covers.</em></h2><p>Books and editions will find their place here as they are ready to meet their readers.</p><a href="/books" className="ed-dark-button">VISIT THE BOOKSTORE <ArrowRight size={15}/></a></div>
+      <div className="ed-book-display"><div className="ed-book-shape"><span>YS.</span><i>THE FIRST EDITIONS<br/>WILL APPEAR HERE</i></div><div className="ed-book-shadow"/></div>
+    </section>
+
+    <section className="ed-journal">
+      <div><div className="ed-section-tag"><span>06</span> THE JOURNAL</div><h2>An open notebook<br/>for <em>unfinished thoughts.</em></h2></div>
+      <div className="ed-journal-right"><p>Observations, questions, essays and notes from the margins of everyday life. A journal for ideas that deserve more than a passing thought.</p><a href="/journal" className="ed-text-link">READ THE JOURNAL <ArrowUpRight size={14}/></a></div>
+    </section>
+
+    <footer className="ed-footer" id="contact"><div className="ed-footer-top"><div><div className="ed-section-tag"><span>07</span> CORRESPONDENCE</div><h2>Let's begin<br/><em>a conversation.</em></h2></div><div className="ed-footer-contact"><p>For publishing, literary collaborations, speaking and thoughtful correspondence.</p><a href="mailto:hello@muhammadyaseenshahid.com" className="ed-light-button">WRITE TO ME <Mail size={15}/></a></div></div><div className="ed-footer-bottom"><a href="/" className="ed-footer-brand">YS<span>.</span></a><span>© {new Date().getFullYear()} MUHAMMAD YASEEN SHAHID</span><span>WORDS THAT REMAIN.</span><a href="#">BACK TO TOP ↑</a></div></footer>
+  </main>;
+}
