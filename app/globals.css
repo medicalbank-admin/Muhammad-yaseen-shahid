@@ -287,3 +287,5 @@
 .admin-area-card{display:block;color:inherit;text-decoration:none;transition:transform .22s,border-color .22s,background .22s}.admin-area-card:hover{transform:translateY(-4px);border-color:#b49b70;background:#f8f5ee}
 @media(max-width:900px){.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.admin-metrics{gap:8px;margin-bottom:30px}.admin-metrics>a{padding:14px 12px}.admin-metrics strong{font-size:23px}.admin-metrics small{font-size:7px}}
+
+.purchase-history{max-width:780px;margin:0 auto 80px}.purchase-history>.eyebrow{display:block;margin-bottom:14px}.purchase-history .tracked-order{margin:0 0 16px}.purchase-order-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.purchase-order-head>span:last-child{font-size:9px;color:#827b6d}
