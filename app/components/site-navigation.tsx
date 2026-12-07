@@ -9,7 +9,7 @@ const links = [
   { href: "/library", label: "Literary Library", note: "Poetry, prose & reflections" },
   { href: "/books", label: "Bookstore", note: "Print & digital editions" },
   { href: "/journal", label: "Journal", note: "Ideas, essays & observations" },
-  { href: "/#contact", label: "Contact", note: "Correspondence & enquiries" },
+  { href: "/contact", label: "Contact", note: "Correspondence & enquiries" },
 ];
 
 export default function SiteNavigation() {
@@ -37,7 +37,7 @@ export default function SiteNavigation() {
         <Link href="/about">THE AUTHOR</Link><Link href="/library">WRITING</Link>
         <Link href="/books">BOOKS</Link><Link href="/journal">JOURNAL</Link>
       </nav>
-      <Link className="ed-contact-link" href="/#contact">LET'S CONNECT <ArrowUpRight size={14}/></Link>
+      <Link className="ed-contact-link" href="/contact">LET'S CONNECT <ArrowUpRight size={14}/></Link>
       <button className={`ed-mobile-menu ${open ? "is-open" : ""}`} type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="ed-mobile-panel" onClick={() => setOpen(value => !value)}>
         {open ? <X size={23}/> : <Menu size={23}/>}
       </button>
