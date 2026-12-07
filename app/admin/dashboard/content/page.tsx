@@ -6,7 +6,7 @@ const tabs=[{id:"works",label:"Literary works"},{id:"books",label:"Book catalogu
 export default function ContentStudio(){
  const [type,setType]=useState("works");
  const [rows,setRows]=useState<Entry[]>([]); const [editing,setEditing]=useState<Entry|null>(null); const [loading,setLoading]=useState(true); const [saving,setSaving]=useState(false); const [error,setError]=useState(""); const [notice,setNotice]=useState("");
- const blank=():Entry=>({id:"",title:"",slug:"",category:type==="works"?"urdu-poetry":type==="journal"?"reflection":"",language:"ur",excerpt:"",body:"",description:"",format:"print",price:0,inventory:0,published:false});
+ const blank=():Entry=>type==="books"?({id:"",title:"",slug:"",description:"",format:"print",price:0,inventory:0,cover_url:"",published:false}):({id:"",title:"",slug:"",category:type==="works"?"urdu-poetry":"reflection",language:"ur",excerpt:"",body:"",published:false});
  async function load(){setLoading(true);setError("");try{const r=await fetch("/api/admin/content/"+type);const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not load content");setRows(d.rows||[]);}catch(e){setError(e instanceof Error?e.message:"Could not load content");}finally{setLoading(false);}}
  useEffect(()=>{void load();},[type]);
  function update<K extends keyof Entry>(key:K,value:Entry[K]){setEditing(old=>old?{...old,[key]:value}:old);}
