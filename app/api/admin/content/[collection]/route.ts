@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminSessionValid } from "@/lib/admin-auth";
 import { collections, contentRequest, isCollection } from "@/lib/content-store";
 type Context = { params: Promise<{ collection: string }> };
-const fields = ["id","title","slug","category","language","excerpt","body","content","published","sort_order","description","cover_url","image_url","format","price","currency","inventory","featured","created_at","updated_at"];
+const fields = ["id","title","slug","category","language","excerpt","body","content","published","sort_order","description","cover_url","image_url","manuscript_path","digital_file_path","format","price","currency","inventory","featured","created_at","updated_at"];
 function safePayload(value: unknown) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const source = value as Record<string, unknown>;
