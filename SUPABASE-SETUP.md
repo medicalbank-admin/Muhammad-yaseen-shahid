@@ -25,4 +25,6 @@ The schema creates tables for literary works, books, journal entries, customer o
 
 ## Important launch requirements
 
-Before accepting real orders, complete and test the checkout endpoint, order tracking, stock updates, payment instructions, and private digital-file delivery. Digital book files must live in a private storage bucket and be delivered only after an administrator verifies payment. Do not mark bank transfers as paid automatically. The current site does not claim to accept payments or fulfil orders yet.
+The print-book checkout currently supports cash on delivery only. It creates pending orders, calculates prices on the server, checks and deducts stock, and provides order lookup by order reference plus checkout email. Shipping charges are not calculated by the website; the customer is told they will be confirmed separately before dispatch. The administrator must review orders and update fulfilment/payment status.
+
+Digital editions are listed as forthcoming and cannot be purchased yet. Private storage, verified digital payment, secure reader-library delivery, bank-transfer instructions, and upload management still need to be configured before selling eBooks. Do not publish paid manuscript or eBook files through public URLs.
