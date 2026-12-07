@@ -77,4 +77,5 @@ alter table public.order_items enable row level security;
 revoke all on public.literary_works, public.books, public.journal_entries, public.orders, public.order_items from anon, authenticated;
 grant select on public.books to anon, authenticated;
 drop policy if exists "Public may read published books" on public.books;
+drop policy if exists "Public may read published books" on public.books;
 create policy "Public may read published books" on public.books for select to anon, authenticated using (published = true);
