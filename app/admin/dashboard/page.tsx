@@ -7,7 +7,7 @@ const areas = [
   { number: "01", title: "Literary works", detail: "Create and organise Urdu poetry, English poetry, prose and quotations.", status: "Manage drafts and published works" },
   { number: "02", title: "Book catalogue", detail: "Prepare book editions, descriptions, cover artwork and pricing.", status: "Edit titles, prices and stock" },
   { number: "03", title: "Journal", detail: "Draft essays, reflections and long-form articles.", status: "Manage journal entries" },
-  { number: "04", title: "Media library", detail: "Manage author portraits, book covers and private manuscripts.", status: "Private storage pending" },
+  { number: "04", title: "Media library", detail: "Upload public artwork and attach private manuscripts or paid eBook files to saved works.", status: "Private buckets · protected uploads" },
 ];
 export default async function AdminDashboard() {
   if (!(await isAdminSessionValid())) redirect("/admin");
