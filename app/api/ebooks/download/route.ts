@@ -70,9 +70,10 @@ export async function GET(request: Request) {
     const result = await signed.json() as { signedURL?: string; signedUrl?: string };
     const signedPath = result.signedURL || result.signedUrl;
     if (!signedPath) return NextResponse.json({ error: "Storage did not return a secure download link." }, { status: 502 });
-    const downloadUrl = signedPath.startsWith("http")
-      ? signedPath
-      : `${projectUrl}/storage/v1${signedPath.startsWith("/") ? signedPath : `/${signedPath}`}`;
+    const withDownload = `${signedPath}${signedPath.includes("?") ? "&" : "?"}download=true`;
+    const downloadUrl = withDownload.startsWith("http")
+      ? withDownload
+      : `${projectUrl}/storage/v1${withDownload.startsWith("/") ? withDownload : `/${withDownload}`}`;
     return NextResponse.redirect(downloadUrl, { status: 302 });
   } catch (error) {
     return NextResponse.json(
